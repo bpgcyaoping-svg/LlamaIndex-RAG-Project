@@ -3,7 +3,7 @@
 ## 目录
 
 ```
-week4-homework/
+LlamaIndex-RAG-Project/
 ├── login_demo/                 # 第一题：Python 登录会话项目
 │   ├── src/login_demo/session.py
 │   ├── tests/auth/test_session.py
@@ -51,7 +51,7 @@ week4-homework/
 ### 复现三步验证
 
 ```powershell
-cd week4-homework/login_demo
+cd LlamaIndex-RAG-Project/login_demo
 
 # 步骤1：写入测试入口（新会话 q1-s1）
 pi -p --no-skills --no-extensions --no-builtin-tools `
@@ -82,7 +82,7 @@ pi -p --no-skills --no-extensions --no-builtin-tools `
 ### 实际结果
 
 - 步骤1 写入 ID：`testing/session-entry`，保存路径：
-  `week4-homework/login_demo/.project-memory/memory.json`
+  `LlamaIndex-RAG-Project/login_demo/.project-memory/memory.json`
 - 步骤2 新会话成功读到 `tests/test_session.py` + `python -m pytest tests/test_session.py -q`，文件存在。
 - 步骤3 迁移到 `tests/auth/test_session.py`，新命令 `python -m pytest tests/auth/test_session.py -q`，运行结果 `4 passed`；记忆更新为 revision 2，来源同步为 `tests/auth/test_session.py; docs/testing-guide.md`。
 
@@ -93,7 +93,7 @@ pi -p --no-skills --no-extensions --no-builtin-tools `
 ### 建库
 
 ```powershell
-cd week4-homework
+cd LlamaIndex-RAG-Project
 .\.venv\Scripts\python.exe q2_rag\ingest.py            # 首次
 .\.venv\Scripts\python.exe q2_rag\ingest.py --overwrite # 资料更新后重建
 ```
