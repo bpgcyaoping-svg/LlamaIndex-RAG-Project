@@ -1,0 +1,21 @@
+﻿node.exe : Warning: No project session found with id 'q1-s3'; creating a new session with that id.
+所在位置 C:\Users\96163\AppData\Roaming\npm\pi.ps1:24 字符: 5
++     & "node$exe"  "$basedir/node_modules/@earendil-works/pi-coding-ag ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: No pro...n with that id.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+更新完成。
+
+**更新后的记录内容（rev 2）：**
+
+> **id**: `testing/session-entry` · **标题**: 会话测试入口
+>
+> **content**: login_demo 会话测试已迁移到 tests/auth/test_session.py。运行命令：python -m pytest tests/auth/test_session.py -q，实际运行结果为 4 passed（用例：test_default_ttl_is_30_minutes / test_expire_boundary / test_refresh_extends_ttl / test_logout_invalidates）。测试说明见 docs/testing-guide.md，实现 src/login_demo/session.py，规则 docs/session-rules.md（30 分钟、边界 now < expires_at、续期 +30 分钟）。
+>
+> **source**: `tests/auth/test_session.py`; `docs/testing-guide.md`
+> **tags**: testing, session, pytest, auth
+
+**保存路径**: `C:\Users\96163\Desktop\project\ai-agent-fullstack-project\week4\homework\login_demo\.project-memory\memory.json`
+
+文件核对无误：`tests/auth/test_session.py` 含 4 个测试用例，`docs/testing-guide.md` 已同步路径与命令。

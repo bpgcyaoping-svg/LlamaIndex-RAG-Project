@@ -1,0 +1,10 @@
+﻿.\.venv\Scripts\python.exe : C:\Users\96163\Desktop\project\ai-agent-fullstack-project\week4\homework\.venv\Lib\site-pa
+ckages\huggingface_hub\utils\tqdm.py:176: UserWarning: Cannot enable progress bars: environment variable `HF_HUB_DISABL
+E_PROGRESS_BARS=1` is set and has priority.
+所在位置 行:15 字符: 2180
++ ... 后重新查询 ==="; .\.venv\Scripts\python.exe q2_rag\query.py 2> "q2_rag\run ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\96163\...d has priority.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(

@@ -1,0 +1,59 @@
+﻿=== 第二题 · 步骤3：资料改为 20 分钟后重建索引并复问 ===
+
+=== 资料更新：登录会话有效期 30 -> 20 分钟 ===
+q2_rag\corpus\docs\session-rules.md:14: - 登录会话有效期为 20 分钟。
+q2_rag\corpus\docs\session-rules.md:15: - 计时方式：从签发时刻开始计算，20 分钟后到期。
+q2_rag\corpus\docs\session-rules.md:27: - 新的到期时间 = 请求到达时刻 + 20 分钟。
+q2_rag\corpus\docs\faq.md:12: 1. 先确认会话有效期配置是否被改过，默认 20 分钟。
+q2_rag\corpus\app\session.py:6: SESSION_TTL_SECONDS = 20 * 60  # 登录会话有效期，单位秒
+更新后语料中仍含 30 分钟 的文件数：0
+
+[重建两路索引]
+[资料] 6 个文档，来源：C:\Users\96163\Desktop\project\ai-agent-fullstack-project\week4\homework\q2_rag\corpus
+  - app/session.py（code）
+  - docs/faq.md（doc）
+  - docs/login-flow.md（doc）
+  - docs/payment-session.md（doc）
+  - docs/session-rules.md（doc）
+  - docs/testing-guide.md（doc）
+[分块] 节点数：19
+[Embedding] BAAI/bge-small-zh-v1.5（512 维，本地 ONNX 真实向量）
+[完成] 向量索引 + BM25 索引已写入：C:\Users\96163\Desktop\project\ai-agent-fullstack-project\week4\homework\q2_rag\storage
+[索引文件] C:\Users\96163\Desktop\project\ai-agent-fullstack-project\week4\homework\q2_rag\storage\docstore.json
+[索引文件] C:\Users\96163\Desktop\project\ai-agent-fullstack-project\week4\homework\q2_rag\storage\default__vector_store.json
+[索引文件] C:\Users\96163\Desktop\project\ai-agent-fullstack-project\week4\homework\q2_rag\storage\bm25_nodes.pkl
+
+[分块样例]
+  来源：docs/session-rules.md § 登录会话有效期规则 > 有效期长度
+  内容：
+    ## 有效期长度
+    
+    - 登录会话有效期为 20 分钟。
+    - 计时方式：从签发时刻开始计算，20 分钟后到期。
+    - 空闲会话不自动续期，必须由用户请求触发刷新。
+
+[用时] 2.7s
+docstore.json 中是否仍含旧的 30 分钟：False
+
+[同一问题重新检索（混合检索 + 回答）]
+--- RRF 混合检索 Top5 ---
+1. score=0.0325 | docs/session-rules.md § 登录会话有效期规则 > 有效期长度
+   ## 有效期长度 - 登录会话有效期为 20 分钟。 - 计时方式：从签发时刻开始计算，20 分钟后到期。 - 空闲会话不自动续期，必须由用户请求触发刷新。
+2. score=0.0320 | app/session.py § (整文件)
+   """登录会话的判定实现。 本模块只负责“令牌是否仍然有效”的判断，不负责签发和存储。 """ SESSION_TTL_SECONDS = 20 * 60 # 登录会话有效期，单位秒 def is_session_valid(now, expires_at): """判断会话在 now 时刻是否有效。 参数都是 Uni…
+3. score=0.0313 | docs/payment-session.md § 支付会话规则 > 有效期长度
+   ## 有效期长度 - 支付会话有效期为 5 分钟。 - 超时后订单进入 `PAY_TIMEOUT` 状态，需要用户重新下单。
+4. score=0.0164 | docs/payment-session.md § 支付会话规则 > 与登录会话的区别
+   ## 与登录会话的区别 - 登录会话与支付会话不是同一个服务，两者共用 `expires_at` 字段名，排查问题时先确认是哪个服务的会话。
+5. score=0.0156 | docs/session-rules.md § 登录会话有效期规则 > 到期边界
+   ## 到期边界 - 项目约定：当前时刻恰好等于到期时刻时，会话必须判定为无效。 - 也就是说，`now == expires_at` 属于已过期。 - 实现上有效条件写作 `now < expires_at`，不要写成 `now <= expires_at`。
+
+--- 混合检索生成回答（DeepSeek）---
+登录会话的有效期是 20 分钟。[1][2]
+
+--- 引用来源 ---
+[1] docs/session-rules.md § 登录会话有效期规则 > 有效期长度（score=0.0325）
+[2] app/session.py § (整文件)（score=0.0320）
+[3] docs/payment-session.md § 支付会话规则 > 有效期长度（score=0.0313）
+[4] docs/payment-session.md § 支付会话规则 > 与登录会话的区别（score=0.0164）
+[5] docs/session-rules.md § 登录会话有效期规则 > 到期边界（score=0.0156）

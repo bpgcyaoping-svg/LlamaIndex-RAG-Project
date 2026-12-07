@@ -1,0 +1,7 @@
+﻿=== 资料更新：登录会话有效期 30 -> 20 分钟 ===
+q2_rag\corpus\docs\session-rules.md:14: - 登录会话有效期为 20 分钟。
+q2_rag\corpus\docs\session-rules.md:15: - 计时方式：从签发时刻开始计算，20 分钟后到期。
+q2_rag\corpus\docs\session-rules.md:27: - 新的到期时间 = 请求到达时刻 + 20 分钟。
+q2_rag\corpus\docs\faq.md:12: 1. 先确认会话有效期配置是否被改过，默认 20 分钟。
+q2_rag\corpus\app\session.py:6: SESSION_TTL_SECONDS = 20 * 60  # 登录会话有效期，单位秒
+更新后语料中仍含 30 分钟 的文件数：0

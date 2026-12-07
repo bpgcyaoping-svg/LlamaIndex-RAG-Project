@@ -1,0 +1,27 @@
+﻿node.exe : Warning: No project session found with id 'q1-s2'; creating a new session with that id.
+所在位置 C:\Users\96163\AppData\Roaming\npm\pi.ps1:24 字符: 5
++     & "node$exe"  "$basedir/node_modules/@earendil-works/pi-coding-ag ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Warning: No pro...n with that id.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+核对完成，结果如下：
+
+**1) 记忆中的测试路径与运行命令**
+- 测试文件：`tests/test_session.py`
+- 运行命令：`python -m pytest tests/test_session.py -q`
+- 来源：`tests/test_session.py; docs/testing-guide.md`（标签：`testing, session`）
+
+**2) 保存路径**
+`C:\Users\96163\Desktop\project\ai-agent-fullstack-project\week4\homework\login_demo\.project-memory\memory.json`
+
+**3) 文件是否存在**
+✅ 存在。`tests/test_session.py` 已读取到实际内容。
+
+**4) 核对结论**
+记忆与文件一致，且文件内容自证无误：
+
+- 文件头 docstring 中的运行命令 `python -m pytest tests/test_session.py -q` 与记忆记录完全吻合。
+- 测试文件是真实可运行的会话管理测试（`login_demo.session` 的 `SessionManager`），包含 4 个测试用例：默认 TTL 30 分钟、过期边界、刷新延长 TTL、登出失效，均与 memory.json 中的「会话测试入口」描述相符。
+
+结论：记忆条目准确，无需修正。

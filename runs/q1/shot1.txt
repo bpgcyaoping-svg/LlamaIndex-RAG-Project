@@ -1,0 +1,41 @@
+﻿=== 第一题 · 步骤1：建库（写入项目长期记忆）===
+项目：week4/homework/login_demo
+命令：pi -e ../pi-memory/project-memory.ts -p "读取会话测试文件与测试说明并写入项目长期记忆"
+
+[pi Agent 实际输出]
+三步全部完成，原样输出结果如下。
+**步骤 3 结果（工具返回的保存路径、记录 ID 和记录内容）：**
+- **保存路径**：`C:\Users\96163\Desktop\project\ai-agent-fullstack-project\week4\homework\login_demo\.project-memory\memory.json`
+- **记录 ID**：`testing/session-entry`
+- **记录内容**：
+  ```
+  [testing/session-entry] 会话测试入口（login_demo · rev 1 · 2026-12-07T05:26:23.634Z）
+    content: 测试文件：tests/test_session.py
+  运行命令：python -m pytest tests/test_session.py -q
+    source: tests/test_session.py; docs/testing-guide.md
+    tags: testing, session
+  ```
+内容逐字包含「测试文件：tests/test_session.py」和「运行命令：python -m pytest tests/test_session.py -q」，`source` 与 `tags` 均按要求写入。
+
+[实际保存路径]
+C:\Users\96163\Desktop\project\ai-agent-fullstack-project\week4\homework\login_demo\.project-memory\memory.json
+
+[memory.json 实际内容（revision 1）]
+{
+  "version": 1,
+  "project": "login_demo",
+  "file": "C:\\Users\\96163\\Desktop\\project\\ai-agent-fullstack-project\\week4\\homework\\login_demo\\.project-memory\\memory.json",
+  "entries": {
+    "testing/session-entry": {
+      "id": "testing/session-entry",
+      "project": "login_demo",
+      "title": "会话测试入口",
+      "content": "测试文件：tests/test_session.py\n运行命令：python -m pytest tests/test_session.py -q",
+      "source": ["tests/test_session.py", "docs/testing-guide.md"],
+      "tags": ["testing", "session"],
+      "created_at": "2026-12-07T05:26:23.634Z",
+      "updated_at": "2026-12-07T05:26:23.634Z",
+      "revision": 1
+    }
+  }
+}
